@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Input or somthing</title>
+    </head>
+    <body>
+        <div class="js-container">
+            <script src="https://unpkg.com/supersimpledev/react.js"></script>
+            <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+            <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+            <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+            <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+            <script type="text/babel">
+                function Reset({text, setText}){
+                    function Reset(){
+                        setText('')
+                    }
+                    return(
+                        <button onClick={Reset}>Reset</button>
+                    )
+                }
+                function Example({text,setText}){
+                    function ExampleWord(event){
+                        setText('Wed')
+                    }
+                    return(
+                        <button onClick={ExampleWord}>Example</button>
+                    )
+                }
+                function Input({text,setText}){
+                    function OnInput(event){
+                        setText(event.target.value)
+                    }
+                    return(
+                        <input onChange={OnInput} value={text}/>
+                    )
+                }
+
+                function DisplayText({text}){
+                    return(
+                        <p>{text}</p>
+                    )
+                }
+                function App(){
+                    const [text,setText]=React.useState('')
+                    
+                    return(
+                        <>
+                            <Input 
+                                text={text} 
+                                setText={setText} 
+                            />
+
+                            <DisplayText 
+                                text={text} 
+                            />
+                            
+                            <Reset 
+                                text={text} 
+                                setText={setText} 
+                            />
+                            <Example 
+                                text={text} 
+                                setText={setText} 
+                            />
+                        </>
+                    )
+                }
+                const container = document.querySelector('.js-container');
+                const root = ReactDOM.createRoot(container);
+                root.render(<App />);
+            </script>
+        </div>
+    </body>
+</html>

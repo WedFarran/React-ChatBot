@@ -1,0 +1,65 @@
+<!DOCTYPE html> <!--Use Modern version of html-->
+<html>
+    <head>
+        <title>
+            React Basics
+        </title>
+    </head>
+    <body>
+        <div class="js-container">
+
+            <script src="https://unpkg.com/supersimpledev/react.js"></script>
+            <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+            <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+            <script src="https://unpkg.com/supersimpledev/babel.js"></script><!--what is the exernal library babel? bable is a javascript combiler, trnslattes other languages into javascripts-->
+            <script type="text/babel">//if it starts with a . then it means we're looking for a class
+            
+            const name = "wed farran"
+            const cSprice = 10
+            const shirtPrice = 8
+
+            var shirtCount=0
+            var socksCount=0
+            var totalPrice = 0
+            var socksTotalAmount = 0
+            var shirtsTotalAmount = 0
+
+            const button = <button>Good Job!</button>
+            const paragraph = <p>My name is {name}</p>
+            const bb = <b1>GET HOURS: {dayjs().format('hh:mm:ss')}</b1>
+            const div = (
+                <div>
+                    <div>
+                        <p>Cotton Socks</p>
+                        <p>Price: ${cSprice}</p>
+                        <button id="CottonSocks">Add to Cart</button> 
+                        <p>Socks Total Amount = {socksTotalAmount}</p>
+                        <p>T-shirts</p>
+                        <p>Price: ${shirtPrice}</p>
+                        <button id="Shirt">Add to Cart</button>
+                        <p id="totalPrice">Total = {totalPrice}</p>
+                        <br></br>
+                        <b1>GET MONTH AND DAY: {dayjs().format('MMMM D')}</b1><br></br>
+                        {bb}
+                    </div>
+                </div>
+                
+            )
+
+            
+            
+            const container = document.querySelector('.js-container');
+            const root = ReactDOM.createRoot(container);
+            root.render(bb);// render = display somthing inside the element Container
+
+            setInterval(()=>{
+                const bb = <b1>GET HOURS: {dayjs().format('hh:mm:ss')}</b1>
+                root.render(bb);
+            },1000)
+
+             
+            </script>
+        </div>
+    </body>
+</html>
